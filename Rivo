@@ -1,0 +1,180 @@
+-- ============================================================
+-- KEY SYSTEM
+-- ============================================================
+local VALID_KEY = "aiusdgq38asidhkb-2y8yedhbsa"
+local KEY_LINK  = "https://discord.gg/ZN4jtyPNHG" -- your discord link
+local STORAGE   = "RivoHub_KeySaved"
+
+-- Check saved key first
+local savedKey = nil
+pcall(function()
+    savedKey = game:GetService("Players"):GetLocalPlayer():GetAttribute(STORAGE)
+end)
+
+if savedKey == VALID_KEY then
+    -- already authenticated, continue to UI
+else
+    -- Build a simple key GUI
+    local gui = Instance.new("ScreenGui")
+    gui.Name = "RivoKeySystem"
+    gui.ResetOnSpawn = false
+    gui.IgnoreGuiInset = true
+    gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+    gui.Parent = game:GetService("CoreGui")
+
+    local bg = Instance.new("Frame")
+    bg.Size = UDim2.new(0, 420, 0, 260)
+    bg.Position = UDim2.new(0.5, 0, 0.5, 0)
+    bg.AnchorPoint = Vector2.new(0.5, 0.5)
+    bg.BackgroundColor3 = Color3.fromRGB(25, 25, 32)
+    bg.BorderSizePixel = 0
+    bg.Parent = gui
+
+    local corner = Instance.new("UICorner")
+    corner.CornerRadius = UDim.new(0, 10)
+    corner.Parent = bg
+
+    local stroke = Instance.new("UIStroke")
+    stroke.Color = Color3.fromRGB(140, 60, 255)
+    stroke.Thickness = 2
+    stroke.Parent = bg
+
+    local title = Instance.new("TextLabel")
+    title.Size = UDim2.new(1, 0, 0, 50)
+    title.BackgroundTransparency = 1
+    title.Text = "RIVO HUB — Key System"
+    title.TextColor3 = Color3.fromRGB(255, 255, 255)
+    title.TextSize = 22
+    title.Font = Enum.Font.GothamBold
+    title.Parent = bg
+
+    local desc = Instance.new("TextLabel")
+    desc.Size = UDim2.new(1, -40, 0, 24)
+    desc.Position = UDim2.new(0, 20, 0, 55)
+    desc.BackgroundTransparency = 1
+    desc.Text = "Enter your key to continue"
+    desc.TextColor3 = Color3.fromRGB(180, 180, 190)
+    desc.TextSize = 14
+    desc.Font = Enum.Font.Gotham
+    desc.TextXAlignment = Enum.TextXAlignment.Left
+    desc.Parent = bg
+
+    local box = Instance.new("Frame")
+    box.Size = UDim2.new(1, -40, 0, 40)
+    box.Position = UDim2.new(0, 20, 0, 90)
+    box.BackgroundColor3 = Color3.fromRGB(40, 40, 50)
+    box.BorderSizePixel = 0
+    box.Parent = bg
+
+    local boxCorner = Instance.new("UICorner")
+    boxCorner.CornerRadius = UDim.new(0, 6)
+    boxCorner.Parent = box
+
+    local input = Instance.new("TextBox")
+    input.Size = UDim2.new(1, -20, 1, 0)
+    input.Position = UDim2.new(0, 10, 0, 0)
+    input.BackgroundTransparency = 1
+    input.Text = ""
+    input.PlaceholderText = "Paste your key here..."
+    input.TextColor3 = Color3.fromRGB(255, 255, 255)
+    input.PlaceholderColor3 = Color3.fromRGB(120, 120, 130)
+    input.TextSize = 14
+    input.Font = Enum.Font.Gotham
+    input.TextXAlignment = Enum.TextXAlignment.Left
+    input.ClearTextOnFocus = false
+    input.Parent = box
+
+    local status = Instance.new("TextLabel")
+    status.Size = UDim2.new(1, -40, 0, 20)
+    status.Position = UDim2.new(0, 20, 0, 135)
+    status.BackgroundTransparency = 1
+    status.Text = ""
+    status.TextColor3 = Color3.fromRGB(255, 80, 80)
+    status.TextSize = 13
+    status.Font = Enum.Font.Gotham
+    status.TextXAlignment = Enum.TextXAlignment.Left
+    status.Parent = bg
+
+    local submit = Instance.new("TextButton")
+    submit.Size = UDim2.new(0, 180, 0, 40)
+    submit.Position = UDim2.new(0, 20, 0, 170)
+    submit.BackgroundColor3 = Color3.fromRGB(140, 60, 255)
+    submit.Text = "Submit Key"
+    submit.TextColor3 = Color3.fromRGB(255, 255, 255)
+    submit.TextSize = 15
+    submit.Font = Enum.Font.GothamBold
+    submit.BorderSizePixel = 0
+    submit.Parent = bg
+
+    local submitCorner = Instance.new("UICorner")
+    submitCorner.CornerRadius = UDim.new(0, 6)
+    submitCorner.Parent = submit
+
+    local getKey = Instance.new("TextButton")
+    getKey.Size = UDim2.new(0, 180, 0, 40)
+    getKey.Position = UDim2.new(1, -200, 0, 170)
+    getKey.BackgroundColor3 = Color3.fromRGB(60, 130, 220)
+    getKey.Text = "Get Key (Discord)"
+    getKey.TextColor3 = Color3.fromRGB(255, 255, 255)
+    getKey.TextSize = 14
+    getKey.Font = Enum.Font.GothamBold
+    getKey.BorderSizePixel = 0
+    getKey.Parent = bg
+
+    local getKeyCorner = Instance.new("UICorner")
+    getKeyCorner.CornerRadius = UDim.new(0, 6)
+    getKeyCorner.Parent = getKey
+
+    local copyBtn = Instance.new("TextButton")
+    copyBtn.Size = UDim2.new(1, -40, 0, 26)
+    copyBtn.Position = UDim2.new(0, 20, 1, -36)
+    copyBtn.BackgroundColor3 = Color3.fromRGB(50, 50, 60)
+    copyBtn.Text = "Copy Discord Link"
+    copyBtn.TextColor3 = Color3.fromRGB(220, 220, 230)
+    copyBtn.TextSize = 12
+    copyBtn.Font = Enum.Font.Gotham
+    copyBtn.BorderSizePixel = 0
+    copyBtn.Parent = bg
+
+    local copyCorner = Instance.new("UICorner")
+    copyCorner.CornerRadius = UDim.new(0, 6)
+    copyCorner.Parent = copyBtn
+
+    local authenticated = false
+
+    getKey.MouseButton1Click:Connect(function()
+        pcall(function() setclipboard(KEY_LINK) end)
+        status.TextColor3 = Color3.fromRGB(80, 200, 120)
+        status.Text = "Discord link copied! Join & get your key."
+    end)
+
+    copyBtn.MouseButton1Click:Connect(function()
+        pcall(function() setclipboard(KEY_LINK) end)
+        status.TextColor3 = Color3.fromRGB(80, 200, 120)
+        status.Text = "Copied!"
+    end)
+
+    submit.MouseButton1Click:Connect(function()
+        local entered = input.Text
+        if entered == VALID_KEY then
+            authenticated = true
+            status.TextColor3 = Color3.fromRGB(80, 200, 120)
+            status.Text = "Key valid! Loading UI..."
+            pcall(function()
+                game:GetService("Players"):GetLocalPlayer():SetAttribute(STORAGE, VALID_KEY)
+            end)
+            task.wait(0.8)
+            gui:Destroy()
+        else
+            status.TextColor3 = Color3.fromRGB(255, 80, 80)
+            status.Text = "Invalid key. Join Discord to get one."
+        end
+    end)
+
+    -- Block until authenticated
+    repeat task.wait(0.1) until authenticated
+end
+-- ============================================================
+-- END KEY SYSTEM — UI loads below
+-- ============================================================
+loadstring(game:HttpGet("https://pastefy.app/oagDx6Il/raw"))()
